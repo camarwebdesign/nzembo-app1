@@ -3,14 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nzembo — Crée ta musique avec l'IA</title>
-  <meta name="description" content="Transforme tes émotions en musique. Crée des chansons personnalisées uniques pour chaque moment grâce à l'intelligence artificielle.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>Nzembo — Des chansons sur mesure</title>
+  <meta name="description" content="Transforme tes émotions en musique. Crée des chansons personnalisées uniques pour chaque moment.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1B17">
 
-  <!-- Google Fonts: Inter & Space Grotesk -->
+  <!-- Icons & Sharing -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:title" content="Nzembo — Des chansons sur mesure">
+  <meta property="og:description" content="Transforme tes émotions en musique. Crée des chansons personnalisées uniques pour chaque moment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nzembo.net/">
+  <meta property="og:image" content="https://nzembo.net/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nzembo — Des chansons sur mesure">
+  <meta name="twitter:description" content="Transforme tes émotions en musique. Crée des chansons personnalisées uniques pour chaque moment.">
+  <meta name="twitter:image" content="https://nzembo.net/og-image.png">
+
+  <!-- Google Fonts: Figtree -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN with dark mode support -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,16 +39,19 @@
         extend: {
           colors: {
             nzembo: {
-              violet: '#7C3AED',
-              cyan: '#06B6D4',
-              night: '#0F0A1A',
-              dark: '#1A1025',
-              card: '#2D2640',
+              bg: 'var(--nz-bg)',
+              surface: 'var(--nz-surface)',
+              border: 'var(--nz-border)',
+              text: 'var(--nz-text)',
+              muted: 'var(--nz-muted)',
+              accent: 'var(--nz-accent)',
+              onaccent: 'var(--nz-on-accent)',
+              track: 'var(--nz-track)',
             }
           },
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            brand: ['Space Grotesk', 'sans-serif'],
+            sans: ['Figtree', 'system-ui', 'sans-serif'],
+            brand: ['Figtree', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -38,32 +59,67 @@
   </script>
 
   <style>
+    :root {
+      --nz-bg: #FAFAF7;
+      --nz-surface: #FFFFFF;
+      --nz-border: #E4E7E1;
+      --nz-text: #13261F;
+      --nz-muted: #5B6B63;
+      --nz-accent: #E8A317;
+      --nz-accent-hover: #D4920F;
+      --nz-on-accent: #1B1405;
+      --nz-track: #EEF1EA;
+      --nz-accent-soft: rgba(232, 163, 23, 0.14);
+    }
+    html.dark {
+      --nz-bg: #0E1B17;
+      --nz-surface: #16271F;
+      --nz-border: #243A30;
+      --nz-text: #F3EFE4;
+      --nz-muted: #9DB0A6;
+      --nz-accent: #F5B83D;
+      --nz-accent-hover: #E5A72B;
+      --nz-on-accent: #1B1405;
+      --nz-track: #2A4136;
+      --nz-accent-soft: rgba(245, 184, 61, 0.14);
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      font-family: 'Figtree', system-ui, sans-serif;
+      background-color: var(--nz-bg);
+      color: var(--nz-text);
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .gradient-text {
-      background: linear-gradient(135deg, #7C3AED, #06B6D4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    .btn-primary {
+      background-color: var(--nz-accent);
+      color: var(--nz-on-accent);
+      transition: background-color 0.18s ease, transform 0.15s ease;
     }
-    .btn-gradient {
-      background: linear-gradient(135deg, #7C3AED, #06B6D4);
-      color: white;
-      transition: opacity 0.2s ease, transform 0.15s ease;
-    }
-    .btn-gradient:hover {
-      opacity: 0.95;
+    .btn-primary:hover {
+      background-color: var(--nz-accent-hover);
       transform: translateY(-1px);
     }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .btn-primary:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--nz-accent);
+      outline-offset: 2px;
+    }
+
     .nz-card {
-      transition: border-color 0.2s ease, transform 0.15s ease;
+      background-color: var(--nz-surface);
+      border-color: var(--nz-border);
+      transition: border-color 0.18s ease, transform 0.15s ease;
     }
     .nz-card:hover {
       transform: translateY(-1px);
     }
 
-    /* Shimmer Animation for Skeleton Loaders */
     @keyframes shimmer {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100%); }
@@ -71,124 +127,107 @@
     .shimmer {
       position: relative;
       overflow: hidden;
-      background-color: #E2E8F0;
-    }
-    .dark .shimmer {
-      background-color: #261E38;
+      background-color: var(--nz-track);
     }
     .shimmer::after {
       content: '';
       position: absolute;
-      top: 0; right: 0; bottom: 0; left: 0;
+      inset: 0;
       transform: translateX(-100%);
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0,
-        rgba(255, 255, 255, 0.5) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
+      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 50%, transparent 100%);
       animation: shimmer 1.6s infinite;
     }
-    .dark .shimmer::after {
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0,
-        rgba(255, 255, 255, 0.08) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
-<body class="bg-white text-slate-800 dark:bg-nzembo-night dark:text-white overflow-x-hidden selection:bg-nzembo-violet selection:text-white transition-colors">
+<body class="bg-[var(--nz-bg)] text-[var(--nz-text)] overflow-x-hidden selection:bg-[var(--nz-accent)] selection:text-[var(--nz-on-accent)]">
 
   <!-- HEADER -->
-  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8 bg-white/95 dark:bg-nzembo-night/95 backdrop-blur-md border-b border-slate-100 dark:border-nzembo-violet/15">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2 group">
-        <svg viewBox="0 0 200 60" width="140" height="40" class="transition-transform group-hover:scale-[1.02]">
-          <defs>
-            <linearGradient id="nzHdrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#7C3AED"/>
-              <stop offset="100%" stop-color="#06B6D4"/>
-            </linearGradient>
-          </defs>
-          <g fill="url(#nzHdrGrad)">
-            <path d="M10 48V12h6l18 24V12h6v36h-6L16 24v24h-6z"/>
-            <path d="M48 20a12 12 0 0 1 0 20" fill="none" stroke="url(#nzHdrGrad)" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M54 14a20 20 0 0 1 0 32" fill="none" stroke="url(#nzHdrGrad)" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
-            <path d="M60 8a28 28 0 0 1 0 44" fill="none" stroke="url(#nzHdrGrad)" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
-          </g>
-          <text x="72" y="42" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="32" class="fill-slate-900 dark:fill-white">zembo</text>
-        </svg>
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-200 py-3.5 px-4 sm:px-8 bg-[var(--nz-bg)]/95 backdrop-blur-md border-b border-[var(--nz-border)]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <!-- Logo Nzembo : disque safran + N-harpe + mot Nzembo -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-10 h-10 rounded-full bg-[#F5B83D] flex items-center justify-center shrink-0 transition-transform group-hover:scale-[1.03]">
+          <svg class="w-6 h-6" viewBox="-1 0 26 24" fill="none" stroke="#1B1405" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 21V3l12 18V3" stroke-width="3"/>
+            <path d="M8.4 8.8V20.5M10.6 12.1V20.5M12.8 15.4V20.5" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="text-xl font-extrabold tracking-tight text-[var(--nz-text)]">Nzembo</span>
       </a>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#exemples" class="hover:text-nzembo-violet dark:hover:text-white transition-colors">Exemples</a>
-        <a href="#occasions" class="hover:text-nzembo-violet dark:hover:text-white transition-colors">Occasions</a>
-        <a href="#tarifs" class="hover:text-nzembo-violet dark:hover:text-white transition-colors">Tarifs</a>
-        <a href="#faq" class="hover:text-nzembo-violet dark:hover:text-white transition-colors">Questions fréquentes</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--nz-muted)]">
+        <a href="#exemples" class="hover:text-[var(--nz-text)] transition-colors">Exemples</a>
+        <a href="#occasions" class="hover:text-[var(--nz-text)] transition-colors">Occasions</a>
+        <a href="#tarifs" class="hover:text-[var(--nz-text)] transition-colors">Tarifs</a>
+        <a href="#faq" class="hover:text-[var(--nz-text)] transition-colors">Questions fréquentes</a>
       </nav>
 
       <!-- App CTAs & Dark Mode Toggle -->
-      <div class="flex items-center gap-3 sm:gap-4">
-        <!-- Theme Toggle Button -->
-        <button onclick="toggleDarkMode()" class="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-nzembo-card transition-colors" title="Changer le thème">
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <button onclick="toggleDarkMode()" class="p-2 rounded-[10px] text-[var(--nz-muted)] hover:text-[var(--nz-text)] hover:bg-[var(--nz-track)] transition-colors" title="Changer le thème" aria-label="Changer le thème">
           <svg id="theme-toggle-icon" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
 
-        <a href="https://app.nzembo.net" class="hidden sm:inline-block text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-nzembo-violet dark:hover:text-white transition-colors">
+        <a href="https://app.nzembo.net" class="hidden sm:inline-block px-3 py-2 rounded-[10px] text-sm font-semibold text-[var(--nz-text)] hover:bg-[var(--nz-track)] transition-colors">
           Connexion
         </a>
 
-        <a href="https://app.nzembo.net" class="btn-gradient px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2">
-          <span>Ouvrir le studio</span>
+        <a href="https://app.nzembo.net" class="btn-primary px-4 py-2.5 rounded-[12px] font-bold text-sm flex items-center gap-2">
+          <span>Créer une chanson</span>
         </a>
       </div>
     </div>
   </header>
 
   <!-- HERO SECTION -->
-  <section class="relative min-h-[85vh] flex items-center justify-center pt-28 pb-16 px-4 bg-white dark:bg-nzembo-night transition-colors">
+  <section class="relative min-h-[82vh] flex items-center justify-center pt-28 pb-16 px-4">
     <div class="relative z-10 max-w-4xl mx-auto text-center">
-      <!-- Badge concret de métier -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-purple-200 dark:border-nzembo-violet/30 bg-purple-50/60 dark:bg-nzembo-violet/10 mb-6 shadow-2xs">
-        <span class="w-2 h-2 rounded-full bg-nzembo-violet dark:bg-cyan-400"></span>
-        <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
-          Studio de composition • Rumba, Afrobeat, Amapiano & R&B
+      <!-- Badge concret -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--nz-border)] bg-[var(--nz-surface)] mb-6">
+        <span class="w-2 h-2 rounded-full bg-[var(--nz-accent)]"></span>
+        <span class="text-xs sm:text-sm font-medium text-[var(--nz-muted)]">
+          Rumba, Afrobeat, Amapiano &amp; R&amp;B
         </span>
       </div>
 
       <!-- H1 -->
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-5 text-slate-900 dark:text-white">
-        Composez une vraie chanson pour vos proches
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-5 text-[var(--nz-text)]">
+        Compose une vraie chanson pour tes proches
       </h1>
 
       <!-- Subtitle -->
-      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-        Anniversaire, mariage, hommage ou dédicace. Racontez votre moment, choisissez un genre musical et recevez un morceau chanté et arrangé avec soin.
+      <p class="text-base sm:text-lg text-[var(--nz-muted)] max-w-2xl mx-auto mb-8 leading-relaxed">
+        Anniversaire, mariage, hommage ou dédicace. Raconte ton histoire, choisis un style musical et reçois un morceau chanté et arrangé sur mesure.
       </p>
 
       <!-- Buttons -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
-        <a href="https://app.nzembo.net" class="btn-gradient px-7 py-3.5 rounded-xl font-bold text-base flex items-center gap-2.5 w-full sm:w-auto justify-center shadow-sm">
-          <span>Démarrer un morceau</span>
+        <a href="https://app.nzembo.net" class="btn-primary px-7 py-3.5 rounded-[12px] font-bold text-base flex items-center gap-2.5 w-full sm:w-auto justify-center">
+          <span>Créer une chanson</span>
         </a>
-        <a href="#exemples" class="px-7 py-3.5 rounded-xl font-semibold text-base border border-slate-300 dark:border-nzembo-violet/40 text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-nzembo-violet/10 transition-colors w-full sm:w-auto text-center">
+        <a href="#exemples" class="px-7 py-3.5 rounded-[12px] font-semibold text-base border border-[var(--nz-border)] bg-[var(--nz-surface)] text-[var(--nz-text)] hover:bg-[var(--nz-track)] transition-colors w-full sm:w-auto text-center">
           <span>Écouter des extraits</span>
         </a>
       </div>
 
-      <!-- Informations concrètes sur les voix et langues -->
-      <div class="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500 dark:text-slate-400 py-1 px-3 rounded-xl bg-slate-50 dark:bg-nzembo-card/50 border border-slate-200/60 dark:border-purple-900/30">
-        <span>Voix soliste et chœurs</span>
-        <span>•</span>
+      <!-- Informations concrètes -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--nz-muted)] py-1.5 px-4 rounded-xl bg-[var(--nz-surface)] border border-[var(--nz-border)]">
+        <span>Voix solo et chœurs</span>
+        <span class="w-1 h-1 rounded-full bg-[var(--nz-border)]" aria-hidden="true"></span>
         <span>Lingála, Français, Swahili, Anglais</span>
-        <span>•</span>
-        <span>Fichier audio HD téléchargeable</span>
+        <span class="w-1 h-1 rounded-full bg-[var(--nz-border)]" aria-hidden="true"></span>
+        <span>Prêt en 2 minutes environ</span>
       </div>
     </div>
   </section>
@@ -196,135 +235,139 @@
   <!-- COMMENT ÇA MARCHE -->
   <section class="py-16 px-4 max-w-5xl mx-auto">
     <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-slate-900 dark:text-white">
-        Trois étapes, de l'idée au morceau fini
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-[var(--nz-text)]">
+        Trois étapes, de l'idée à la chanson
       </h2>
-      <p class="text-sm text-slate-600 dark:text-slate-400">Un déroulé simple, pensé pour écouter et partager sans complication.</p>
+      <p class="text-sm text-[var(--nz-muted)]">Un déroulé simple, pensé pour écouter et partager sans complication.</p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
       <!-- Étape 1 -->
-      <div class="bg-white dark:bg-nzembo-card/40 p-6 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-nzembo-violet/20 text-nzembo-violet dark:text-cyan-300 flex items-center justify-center font-bold text-sm mb-4">
+      <div class="nz-card p-6 rounded-[12px] border text-left">
+        <div class="w-10 h-10 rounded-[10px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center font-bold text-sm mb-4">
           1
         </div>
-        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Racontez votre histoire</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-          Indiquez le prénom de la personne, l'événement et vos anecdotes marquantes. Choisissez le style : Rumba congolaise, Afrobeat, Ndombolo, R&B ou Amapiano.
+        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">Raconte ton histoire</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
+          Indique le prénom de la personne, l'événement et tes souvenirs marquants. Choisis le style : Rumba congolaise, Afrobeat, Ndombolo, R&amp;B ou Amapiano.
         </p>
       </div>
 
       <!-- Étape 2 -->
-      <div class="bg-white dark:bg-nzembo-card/40 p-6 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 flex items-center justify-center font-bold text-sm mb-4">
+      <div class="nz-card p-6 rounded-[12px] border text-left">
+        <div class="w-10 h-10 rounded-[10px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center font-bold text-sm mb-4">
           2
         </div>
-        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">La mélodie et la voix s'enregistrent</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-          Le studio rédige les strophes, arrange les instruments (guitares, basse, percussions) et pose une voix harmonieuse selon le timbre choisi.
+        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">La chanson prend forme</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
+          Les paroles se rédigent, les instruments s'arrangent (guitares, basse, percussions) et une voix harmonieuse interprète ton morceau.
         </p>
       </div>
 
       <!-- Étape 3 -->
-      <div class="bg-white dark:bg-nzembo-card/40 p-6 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-sm mb-4">
+      <div class="nz-card p-6 rounded-[12px] border text-left">
+        <div class="w-10 h-10 rounded-[10px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center font-bold text-sm mb-4">
           3
         </div>
-        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Écoutez et téléchargez</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-          Votre morceau masterisé est prêt. Vous pouvez l'écouter directement, télécharger le fichier audio pour l'envoyer sur WhatsApp ou le diffuser lors de la fête.
+        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">Écoute et partage</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
+          Ta chanson est prête en 2 minutes environ. Tu peux l'écouter sur place et télécharger le fichier audio pour l'envoyer sur WhatsApp ou le diffuser lors de la fête.
         </p>
       </div>
     </div>
   </section>
-    </div>
-  </section>
 
   <!-- EXEMPLES AUDIO INTERACTIFS -->
-  <section id="exemples" class="py-20 px-4 bg-slate-50 dark:bg-nzembo-dark transition-colors">
+  <section id="exemples" class="py-20 px-4 bg-[var(--nz-surface)] border-y border-[var(--nz-border)] transition-colors">
     <div class="max-w-4xl mx-auto">
       <div class="mb-10 text-center sm:text-left">
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          Extraits de morceaux composés sur Nzembo
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--nz-text)]">
+          Extraits composés sur Nzembo
         </h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Écoutez le rendu des guitares, des rythmiques et des voix selon les styles.</p>
+        <p class="text-sm text-[var(--nz-muted)] mt-1">Écoute le rendu des guitares, des rythmiques et des voix selon les styles.</p>
+      </div>
+
+      <div id="examples-skeleton" class="hidden space-y-3.5">
+        <div class="h-20 rounded-[12px] shimmer"></div>
+        <div class="h-20 rounded-[12px] shimmer"></div>
+        <div class="h-20 rounded-[12px] shimmer"></div>
       </div>
 
       <!-- PLAYLIST -->
       <div class="space-y-3.5" id="playlist-container">
         <!-- Song 1 -->
-        <div class="bg-white dark:bg-nzembo-card/60 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 shadow-2xs flex items-center justify-between gap-4">
+        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4">
           <div class="flex items-center gap-3.5 min-w-0">
-            <button onclick="toggleAudioDemo(this, 1)" class="w-11 h-11 rounded-xl bg-gradient-to-r from-nzembo-violet to-nzembo-cyan flex items-center justify-center text-white shadow-2xs hover:scale-[1.02] active:scale-95 transition-transform flex-shrink-0" aria-label="Écouter l'extrait">
-              <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <button onclick="toggleAudioDemo(this, 1)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0" aria-label="Écouter l'extrait">
+              <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </button>
             <div class="min-w-0">
-              <h4 class="font-bold text-sm text-slate-900 dark:text-white truncate">Joyeux Anniversaire Maman</h4>
+              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Joyeux Anniversaire Maman</h4>
               <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-[11px] px-2 py-0.5 rounded-md bg-purple-100 text-nzembo-violet dark:bg-nzembo-violet/20 dark:text-cyan-300 font-medium">Rumba Congolaise</span>
-                <span class="text-xs text-slate-500 dark:text-slate-400">3:15</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">Rumba Congolaise</span>
+                <span class="text-xs text-[var(--nz-muted)]">3:15</span>
               </div>
             </div>
           </div>
           <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars">
-            <div class="w-1 bg-nzembo-violet rounded-full h-3"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-6"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-4"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-7"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-5"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
           </div>
         </div>
 
         <!-- Song 2 -->
-        <div class="bg-white dark:bg-nzembo-card/60 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 shadow-2xs flex items-center justify-between gap-4">
+        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4">
           <div class="flex items-center gap-3.5 min-w-0">
-            <button onclick="toggleAudioDemo(this, 2)" class="w-11 h-11 rounded-xl bg-gradient-to-r from-nzembo-violet to-nzembo-cyan flex items-center justify-center text-white shadow-2xs hover:scale-[1.02] active:scale-95 transition-transform flex-shrink-0" aria-label="Écouter l'extrait">
-              <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <button onclick="toggleAudioDemo(this, 2)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0" aria-label="Écouter l'extrait">
+              <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </button>
             <div class="min-w-0">
-              <h4 class="font-bold text-sm text-slate-900 dark:text-white truncate">Dédicace pour David</h4>
+              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Dédicace pour David</h4>
               <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-[11px] px-2 py-0.5 rounded-md bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300 font-medium">Afrobeat</span>
-                <span class="text-xs text-slate-500 dark:text-slate-400">2:50</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">Afrobeat</span>
+                <span class="text-xs text-[var(--nz-muted)]">2:50</span>
               </div>
             </div>
           </div>
           <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars">
-            <div class="w-1 bg-cyan-500 rounded-full h-4"></div>
-            <div class="w-1 bg-cyan-500 rounded-full h-7"></div>
-            <div class="w-1 bg-cyan-500 rounded-full h-3"></div>
-            <div class="w-1 bg-cyan-500 rounded-full h-6"></div>
-            <div class="w-1 bg-cyan-500 rounded-full h-5"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
           </div>
         </div>
 
         <!-- Song 3 -->
-        <div class="bg-white dark:bg-nzembo-card/60 p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 shadow-2xs flex items-center justify-between gap-4">
+        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4">
           <div class="flex items-center gap-3.5 min-w-0">
-            <button onclick="toggleAudioDemo(this, 3)" class="w-11 h-11 rounded-xl bg-gradient-to-r from-nzembo-violet to-nzembo-cyan flex items-center justify-center text-white shadow-2xs hover:scale-[1.02] active:scale-95 transition-transform flex-shrink-0" aria-label="Écouter l'extrait">
-              <svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <button onclick="toggleAudioDemo(this, 3)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0" aria-label="Écouter l'extrait">
+              <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </button>
             <div class="min-w-0">
-              <h4 class="font-bold text-sm text-slate-900 dark:text-white truncate">Ouverture de Bal — Mariage</h4>
+              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Ouverture de Bal — Mariage</h4>
               <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-[11px] px-2 py-0.5 rounded-md bg-purple-100 text-nzembo-violet dark:bg-nzembo-violet/20 dark:text-cyan-300 font-medium">R&B Acoustique</span>
-                <span class="text-xs text-slate-500 dark:text-slate-400">3:30</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">R&amp;B Acoustique</span>
+                <span class="text-xs text-[var(--nz-muted)]">3:30</span>
               </div>
             </div>
           </div>
           <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars">
-            <div class="w-1 bg-nzembo-violet rounded-full h-5"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-3"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-7"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-4"></div>
-            <div class="w-1 bg-nzembo-violet rounded-full h-6"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
           </div>
         </div>
       </div>
 
       <div class="text-center mt-8">
-        <a href="https://app.nzembo.net" class="btn-gradient px-6 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2">
-          <span>Ouvrir le studio pour créer</span>
+        <a href="https://app.nzembo.net" class="btn-primary px-6 py-3 rounded-[12px] font-bold text-sm inline-flex items-center gap-2">
+          <span>Créer une chanson</span>
         </a>
       </div>
     </div>
@@ -333,101 +376,113 @@
   <!-- OCCASIONS -->
   <section id="occasions" class="py-20 px-4 max-w-5xl mx-auto">
     <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-slate-900 dark:text-white">
-        Pour quelles occasions créer une chanson ?
+      <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-[var(--nz-text)]">
+        Pour quelles occasions ?
       </h2>
-      <p class="text-sm text-slate-600 dark:text-slate-400">Chaque moment important mérite des mots et une mélodie sur mesure.</p>
+      <p class="text-sm text-[var(--nz-muted)]">Chaque moment important mérite des mots et une mélodie sur mesure.</p>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="bg-white dark:bg-nzembo-card/40 p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-nzembo-violet/20 text-nzembo-violet dark:text-cyan-300 flex items-center justify-center font-bold text-xs mb-3">01</div>
-        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Anniversaires</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Une chanson avec le prénom, les souvenirs d'enfance et les vœux de la famille.</p>
+      <div class="nz-card p-5 rounded-[12px] border text-left">
+        <div class="w-9 h-9 rounded-[8px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[var(--nz-text)] mb-1">Anniversaires</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">Une chanson avec le prénom, les souvenirs d'enfance et les vœux de la famille.</p>
       </div>
 
-      <div class="bg-white dark:bg-nzembo-card/40 p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-nzembo-violet/20 text-nzembo-violet dark:text-cyan-300 flex items-center justify-center font-bold text-xs mb-3">02</div>
-        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Mariages & Fiançailles</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Une ouverture de bal originale ou un hommage des mariés à leurs parents.</p>
+      <div class="nz-card p-5 rounded-[12px] border text-left">
+        <div class="w-9 h-9 rounded-[8px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[var(--nz-text)] mb-1">Mariages &amp; Fiançailles</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">Une ouverture de bal originale ou un hommage des mariés à leurs parents.</p>
       </div>
 
-      <div class="bg-white dark:bg-nzembo-card/40 p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-nzembo-violet/20 text-nzembo-violet dark:text-cyan-300 flex items-center justify-center font-bold text-xs mb-3">03</div>
-        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Diplômes & Réussites</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Féliciter un proche pour ses efforts avec un refrain rythmé et festif.</p>
+      <div class="nz-card p-5 rounded-[12px] border text-left">
+        <div class="w-9 h-9 rounded-[8px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[var(--nz-text)] mb-1">Diplômes &amp; Réussites</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">Féliciter un proche pour ses efforts avec un refrain rythmé et festif.</p>
       </div>
 
-      <div class="bg-white dark:bg-nzembo-card/40 p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-nzembo-violet/20 text-nzembo-violet dark:text-cyan-300 flex items-center justify-center font-bold text-xs mb-3">04</div>
-        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Hommages & Mémoire</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Un chant empreint de dignité et de paix pour célébrer le parcours d'un être cher.</p>
+      <div class="nz-card p-5 rounded-[12px] border text-left">
+        <div class="w-9 h-9 rounded-[8px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[var(--nz-text)] mb-1">Hommages &amp; Mémoire</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">Un chant empreint de dignité et de paix pour célébrer le parcours d'un être cher.</p>
       </div>
 
-      <div class="bg-white dark:bg-nzembo-card/40 p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-nzembo-violet/20 text-nzembo-violet dark:text-cyan-300 flex items-center justify-center font-bold text-xs mb-3">05</div>
-        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Naissances & Baptêmes</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Une berceuse douce mentionnant le prénom du nouveau-né et la bénédiction des siens.</p>
+      <div class="nz-card p-5 rounded-[12px] border text-left">
+        <div class="w-9 h-9 rounded-[8px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[var(--nz-text)] mb-1">Naissances &amp; Baptêmes</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">Une berceuse douce mentionnant le prénom du nouveau-né et la bénédiction des siens.</p>
       </div>
 
-      <div class="bg-white dark:bg-nzembo-card/40 p-5 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 text-left shadow-2xs">
-        <div class="w-9 h-9 rounded-lg bg-purple-50 dark:bg-nzembo-violet/20 text-nzembo-violet dark:text-cyan-300 flex items-center justify-center font-bold text-xs mb-3">06</div>
-        <h3 class="font-bold text-sm text-slate-900 dark:text-white mb-1">Déclarations d'Amour</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Dire avec précision ce que l'on ressent, avec les mots justes portés par la musique.</p>
+      <div class="nz-card p-5 rounded-[12px] border text-left">
+        <div class="w-9 h-9 rounded-[8px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center mb-3">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 class="font-bold text-sm text-[var(--nz-text)] mb-1">Déclarations d'Amour</h3>
+        <p class="text-xs text-[var(--nz-muted)] leading-relaxed">Dire ce que tu ressens avec les mots justes, portés par la musique.</p>
       </div>
     </div>
   </section>
 
-  <!-- TARIFS - OFFRE UNIQUE 1 CRÉDIT = 0,80 $ -->
+  <!-- TARIFS -->
   <section id="tarifs" class="py-20 px-4 max-w-4xl mx-auto">
     <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 text-slate-900 dark:text-white">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 text-[var(--nz-text)]">
         Tarification claire : 0,80 $ par crédit
       </h2>
-      <p class="text-slate-600 dark:text-slate-400 max-w-lg mx-auto text-sm">
-        Pas d'abonnement mensuel caché. Vous achetez uniquement les crédits dont vous avez besoin : <strong>1 crédit = 0,80 $ USD</strong> (~2 280 CDF ou ~500 FCFA).
+      <p class="text-[var(--nz-muted)] max-w-lg mx-auto text-sm">
+        Sans abonnement. Tu achètes uniquement les crédits dont tu as besoin : <strong class="text-[var(--nz-text)]">1 crédit = 0,80 $ USD</strong> (~2 280 CDF ou ~500 FCFA).
       </p>
     </div>
 
-    <!-- Carte Offre Unique -->
+    <!-- Carte Offre -->
     <div class="max-w-md mx-auto">
-      <div class="bg-white dark:bg-nzembo-card/70 p-7 sm:p-8 rounded-2xl border border-slate-200 dark:border-purple-800/40 shadow-sm text-left">
-        <div class="text-center pb-5 border-b border-slate-100 dark:border-purple-900/30">
-          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Paiement à l'usage</p>
+      <div class="bg-[var(--nz-surface)] p-7 sm:p-8 rounded-[12px] border border-[var(--nz-border)] shadow-sm text-left">
+        <div class="text-center pb-5 border-b border-[var(--nz-border)]">
+          <p class="text-xs font-semibold text-[var(--nz-muted)] uppercase tracking-wide">Paiement à l'usage</p>
           <div class="flex items-baseline justify-center gap-1.5 mt-2">
-            <span class="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">0,80 $</span>
-            <span class="text-xs font-bold text-nzembo-violet dark:text-cyan-400 uppercase">/ crédit</span>
+            <span class="text-4xl sm:text-5xl font-extrabold text-[var(--nz-text)] tracking-tight">0,80 $</span>
+            <span class="text-xs font-bold text-[var(--nz-accent)] uppercase">/ crédit</span>
           </div>
           <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-1">
-            ~2 280 Francs Congolais (CDF) • ~500 FCFA
+            ~2 280 Francs Congolais (CDF) / ~500 FCFA
           </p>
         </div>
 
         <!-- Ce qu'inclut le crédit -->
-        <div class="py-5 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <div class="py-5 space-y-3 text-xs sm:text-sm text-[var(--nz-muted)]">
           <div class="flex items-start gap-2.5">
-            <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✓</span>
-            <span><strong>Chanson complète :</strong> paroles rédigées, arrangement instrumental (Rumba, Afrobeat, Amapiano, etc.) et voix chantée.</span>
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-[var(--nz-text)]">Chanson complète :</strong> paroles rédigées, arrangement instrumental et voix chantée.</span>
           </div>
           <div class="flex items-start gap-2.5">
-            <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✓</span>
-            <span><strong>Boîte à outils studio :</strong> Reprises, Remix de style, voix sur instrumental, génération vidéo MP4 avec paroles et export WAV.</span>
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-[var(--nz-text)]">Outils de création :</strong> reprises, remix de style, voix sur instrumental, vidéo MP4 et export WAV.</span>
           </div>
           <div class="flex items-start gap-2.5">
-            <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✓</span>
-            <span><strong>Fichier MP3 HD téléchargeable :</strong> prêt pour écoute sur baffle ou envoi direct sur WhatsApp.</span>
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-[var(--nz-text)]">Téléchargement direct :</strong> fichier prêt pour l'écoute ou l'envoi sur WhatsApp.</span>
           </div>
           <div class="flex items-start gap-2.5">
-            <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">✓</span>
-            <span><strong>Crédits sans date d'expiration :</strong> utilisez votre solde à votre propre rythme.</span>
+            <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span><strong class="text-[var(--nz-text)]">Crédits sans date d'expiration :</strong> utilise ton solde à ton propre rythme.</span>
           </div>
         </div>
 
         <div class="pt-2">
-          <a href="https://app.nzembo.net/#credits" class="btn-gradient w-full py-3.5 rounded-xl font-bold text-center text-sm block shadow-sm">
-            Accéder à la recharge de crédits
+          <a href="https://app.nzembo.net/#credits" class="btn-primary w-full py-3.5 rounded-[12px] font-bold text-center text-sm block">
+            Acheter des crédits
           </a>
-          <p class="text-[11px] text-center text-slate-400 dark:text-slate-500 mt-2.5">
+          <p class="text-[11px] text-center text-[var(--nz-muted)] mt-2.5">
             Règlement par Mobile Money (M-Pesa, Orange, Airtel, MTN, Wave) ou carte bancaire.
           </p>
         </div>
@@ -436,60 +491,60 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="py-20 px-4 bg-slate-50 dark:bg-nzembo-dark transition-colors">
+  <section id="faq" class="py-20 px-4 bg-[var(--nz-surface)] border-t border-[var(--nz-border)] transition-colors">
     <div class="max-w-3xl mx-auto">
       <div class="text-center mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 text-slate-900 dark:text-white">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 text-[var(--nz-text)]">
           Questions fréquentes
         </h2>
-        <p class="text-slate-600 dark:text-slate-400 text-sm">
-          Tout savoir sur le fonctionnement du studio, les crédits et les fichiers audio.
+        <p class="text-[var(--nz-muted)] text-sm">
+          Tout savoir sur les crédits, les styles et tes fichiers audio.
         </p>
       </div>
 
-      <div class="bg-white dark:bg-nzembo-card/60 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-nzembo-violet/15 divide-y divide-slate-100 dark:divide-nzembo-violet/15 shadow-2xs space-y-1">
+      <div class="bg-[var(--nz-bg)] p-5 sm:p-6 rounded-[12px] border border-[var(--nz-border)] divide-y divide-[var(--nz-border)] space-y-1">
 
         <!-- Q1 -->
         <details class="py-3.5 group cursor-pointer" open>
-          <summary class="font-bold text-slate-900 dark:text-white flex justify-between items-center list-none text-sm">
+          <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
             <span>Comment fonctionne le paiement à 0,80 $ par crédit ?</span>
-            <span class="text-nzembo-violet dark:text-cyan-300 transition-transform group-open:rotate-180 text-xs">▼</span>
+            <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
-          <div class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
-            <p>1 crédit coûte 0,80 $ USD (~2 280 CDF ou ~500 FCFA). Vous créditez le montant de votre choix. Chaque outil déduit directement le coût indiqué à l'écran (1 à 2 crédits selon l'opération). Vos crédits n'ont aucune date de fin de validité.</p>
+          <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed">
+            <p>1 crédit coûte 0,80 $ USD (~2 280 CDF ou ~500 FCFA). Tu recharges le montant de ton choix. Chaque outil affiche son coût exact (1 à 3 crédits selon l'opération). Tes crédits n'expirent pas.</p>
           </div>
         </details>
 
         <!-- Q2 -->
         <details class="py-3.5 group cursor-pointer">
-          <summary class="font-bold text-slate-900 dark:text-white flex justify-between items-center list-none text-sm">
+          <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
             <span>Quels styles musicaux et quelles langues sont disponibles ?</span>
-            <span class="text-nzembo-violet dark:text-cyan-300 transition-transform group-open:rotate-180 text-xs">▼</span>
+            <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
-          <div class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed space-y-1.5">
-            <p>Les styles couvrent la Rumba congolaise, l'Afrobeat, l'Amapiano, le Ndombolo, le Coupé-décalé, le Gospel urbain, le R&B et la Soul acoustique.</p>
-            <p>Vous pouvez faire chanter les paroles en Lingála, Français, Swahili, Kikongo, Tshiluba, Anglais, Espagnol ou Portugais, avec la possibilité d'associer une langue secondaire pour les refrains.</p>
+          <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed space-y-1.5">
+            <p>Les styles couvrent la Rumba congolaise, l'Afrobeat, l'Amapiano, le Ndombolo, le Coupé-décalé, le Gospel urbain, le R&amp;B et la Soul acoustique.</p>
+            <p>Tu peux faire chanter les paroles en Lingála, Français, Swahili, Kikongo, Tshiluba, Anglais, Espagnol ou Portugais, avec la possibilité d'associer une langue secondaire pour les refrains.</p>
           </div>
         </details>
 
         <!-- Q3 -->
         <details class="py-3.5 group cursor-pointer">
-          <summary class="font-bold text-slate-900 dark:text-white flex justify-between items-center list-none text-sm">
+          <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
             <span>Comment écouter et télécharger ma chanson ?</span>
-            <span class="text-nzembo-violet dark:text-cyan-300 transition-transform group-open:rotate-180 text-xs">▼</span>
+            <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
-          <div class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
-            <p>Dès que la production est terminée, le morceau apparaît dans votre espace « Mes créations ». Vous pouvez le lire directement dans l'application et télécharger le fichier audio en haute qualité sans surcoût.</p>
+          <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed">
+            <p>Dès que la création est terminée, ton morceau apparaît dans ton espace « Mes créations ». Tu peux l'écouter directement dans l'application et télécharger le fichier audio sans surcoût.</p>
           </div>
         </details>
 
         <!-- Q4 -->
         <details class="py-3.5 group cursor-pointer">
-          <summary class="font-bold text-slate-900 dark:text-white flex justify-between items-center list-none text-sm">
+          <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
             <span>Quels sont les moyens de paiement acceptés ?</span>
-            <span class="text-nzembo-violet dark:text-cyan-300 transition-transform group-open:rotate-180 text-xs">▼</span>
+            <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
-          <div class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+          <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed">
             <p>Les recharges s'effectuent par Mobile Money (M-Pesa, Orange Money, Airtel Money, MTN, Wave, Moov) ainsi que par carte bancaire Visa et Mastercard.</p>
           </div>
         </details>
@@ -501,38 +556,43 @@
   <!-- FINAL CTA -->
   <section class="py-20 px-4 text-center">
     <div class="max-w-2xl mx-auto">
-      <h2 class="text-3xl sm:text-4xl font-extrabold mb-3 text-slate-900 dark:text-white">
-        Prêt à composer une chanson pour un proche ?
+      <h2 class="text-3xl sm:text-4xl font-extrabold mb-3 text-[var(--nz-text)]">
+        Prêt à créer une chanson pour un proche ?
       </h2>
-      <p class="text-slate-600 dark:text-slate-400 text-base mb-7">
-        Racontez votre histoire en quelques lignes et écoutez la mélodie prendre vie.
+      <p class="text-[var(--nz-muted)] text-base mb-7">
+        Raconte ton histoire en quelques lignes et laisse la musique prendre forme.
       </p>
-      <a href="https://app.nzembo.net" class="btn-gradient px-8 py-3.5 rounded-xl font-bold text-base inline-flex items-center gap-2 shadow-sm">
-        <span>Accéder au studio Nzembo</span>
+      <a href="https://app.nzembo.net" class="btn-primary px-8 py-3.5 rounded-[12px] font-bold text-base inline-flex items-center gap-2">
+        <span>Créer ma chanson</span>
       </a>
-      <p class="text-xs text-slate-400 dark:text-slate-500 mt-3">Inscription rapide par e-mail ou compte Google.</p>
+      <p class="text-xs text-[var(--nz-muted)] mt-3">Inscription rapide par e-mail ou compte Google.</p>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="border-t border-slate-100 dark:border-nzembo-violet/15 py-12 px-4 text-center text-sm text-slate-500 dark:text-slate-400 transition-colors">
+  <footer class="border-t border-[var(--nz-border)] py-12 px-4 text-center text-sm text-[var(--nz-muted)] transition-colors">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-2">
-        <span class="font-bold font-brand text-slate-900 dark:text-white text-lg tracking-wider">NZEMBO</span>
-        <span>— Ta musique. Ton histoire. Avec l'IA.</span>
+      <div class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-full bg-[#F5B83D] flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" viewBox="-1 0 26 24" fill="none" stroke="#1B1405" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 21V3l12 18V3" stroke-width="3"/>
+            <path d="M8.4 8.8V20.5M10.6 12.1V20.5M12.8 15.4V20.5" stroke-width="1.2"/>
+          </svg>
+        </span>
+        <span class="font-extrabold tracking-tight text-[var(--nz-text)] text-lg">Nzembo</span>
+        <span>— Des chansons sur mesure pour chaque moment.</span>
       </div>
       <div class="flex items-center gap-6 text-xs">
-        <a href="#" class="hover:text-nzembo-violet dark:hover:text-white transition-colors">Confidentialité</a>
-        <a href="#" class="hover:text-nzembo-violet dark:hover:text-white transition-colors">Conditions Générales</a>
-        <a href="mailto:contact@nzembo.net" class="hover:text-nzembo-violet dark:hover:text-white transition-colors">contact@nzembo.net</a>
+        <a href="#" class="hover:text-[var(--nz-text)] transition-colors">Confidentialité</a>
+        <a href="#" class="hover:text-[var(--nz-text)] transition-colors">Conditions Générales</a>
+        <a href="mailto:contact@nzembo.net" class="hover:text-[var(--nz-text)] transition-colors">contact@nzembo.net</a>
       </div>
     </div>
-    <p class="text-xs text-slate-400 dark:text-slate-500 mt-8">© 2026 Nzembo. Tous droits réservés.</p>
+    <p class="text-xs text-[var(--nz-muted)] mt-8">© 2026 Nzembo. Tous droits réservés.</p>
   </footer>
 
   <!-- Web Audio & Theme Script -->
   <script>
-    // Theme initialization (Light mode default, dark mode persisted)
     function initTheme() {
       const saved = localStorage.getItem('nzembo_theme');
       if (saved === 'dark') {
@@ -560,7 +620,6 @@
       }
     }
 
-    // Skeleton loader toggle simulation
     function toggleExampleSkeleton() {
       const skel = document.getElementById('examples-skeleton');
       const list = document.getElementById('playlist-container');
@@ -574,28 +633,32 @@
       }, 900);
     }
 
-    // Audio synthesizer demo
     let audioCtx = null;
     let activeOsc = null;
     let currentBtn = null;
 
+    const PLAY_SVG = '<svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    const PAUSE_SVG = '<svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="5" x2="10" y2="19"/><line x1="14" y1="5" x2="14" y2="19"/></svg>';
+
     function toggleAudioDemo(btn, id) {
-      const waveBars = btn.closest('.nz-card').querySelector('.wave-bars');
+      const card = btn.closest('.nz-card');
+      const waveBars = card ? card.querySelector('.wave-bars') : null;
 
       if (currentBtn && currentBtn !== btn) {
-        currentBtn.innerHTML = '<svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-        const oldWaves = currentBtn.closest('.nz-card').querySelector('.wave-bars');
+        currentBtn.innerHTML = PLAY_SVG;
+        const oldCard = currentBtn.closest('.nz-card');
+        const oldWaves = oldCard ? oldCard.querySelector('.wave-bars') : null;
         if (oldWaves) oldWaves.classList.add('opacity-40');
         if (activeOsc) { activeOsc.stop(); activeOsc = null; }
       }
 
       if (currentBtn === btn) {
-        btn.innerHTML = '<svg class="play-icon w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        btn.innerHTML = PLAY_SVG;
         if (waveBars) waveBars.classList.add('opacity-40');
         if (activeOsc) { activeOsc.stop(); activeOsc = null; }
         currentBtn = null;
       } else {
-        btn.innerHTML = '<svg class="play-icon w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+        btn.innerHTML = PAUSE_SVG;
         if (waveBars) waveBars.classList.remove('opacity-40');
         currentBtn = btn;
 
