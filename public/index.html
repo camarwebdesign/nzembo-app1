@@ -291,77 +291,105 @@
         <div class="h-20 rounded-[12px] shimmer"></div>
         <div class="h-20 rounded-[12px] shimmer"></div>
         <div class="h-20 rounded-[12px] shimmer"></div>
+        <div class="h-20 rounded-[12px] shimmer"></div>
       </div>
 
       <!-- PLAYLIST -->
       <div class="space-y-3.5" id="playlist-container">
-        <!-- Song 1 -->
-        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4">
+        <!-- Extrait 1 : Mobali -->
+        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4" data-track-id="1">
           <div class="flex items-center gap-3.5 min-w-0">
-            <button onclick="toggleAudioDemo(this, 1)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0" aria-label="Écouter l'extrait">
+            <button type="button" id="demo-btn-1" onclick="toggleAudioDemo(this, 1)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0 cursor-pointer" aria-label="Écouter l'extrait Mobali">
               <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </button>
             <div class="min-w-0">
-              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Joyeux Anniversaire Maman</h4>
-              <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">Rumba Congolaise</span>
-                <span class="text-xs text-[var(--nz-muted)]">3:15</span>
-              </div>
-            </div>
-          </div>
-          <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars">
-            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
-            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
-            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
-            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
-            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
-          </div>
-        </div>
-
-        <!-- Song 2 -->
-        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <button onclick="toggleAudioDemo(this, 2)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0" aria-label="Écouter l'extrait">
-              <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </button>
-            <div class="min-w-0">
-              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Dédicace pour David</h4>
+              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Mobali</h4>
               <div class="flex items-center gap-2 mt-0.5">
                 <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">Afrobeat</span>
-                <span class="text-xs text-[var(--nz-muted)]">2:50</span>
+                <span id="demo-time-1" class="text-xs text-[var(--nz-muted)] tabular-nums">--:--</span>
               </div>
             </div>
           </div>
-          <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars">
-            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
-            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
+          <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars transition-opacity">
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
           </div>
+          <audio id="demo-audio-1" preload="metadata" src="/des%20extraits/mobali%20afrobeat.mp3"></audio>
         </div>
 
-        <!-- Song 3 -->
-        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4">
+        <!-- Extrait 2 : Peniel et Belle Ange -->
+        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4" data-track-id="2">
           <div class="flex items-center gap-3.5 min-w-0">
-            <button onclick="toggleAudioDemo(this, 3)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0" aria-label="Écouter l'extrait">
+            <button type="button" id="demo-btn-2" onclick="toggleAudioDemo(this, 2)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0 cursor-pointer" aria-label="Écouter l'extrait Peniel et Belle Ange">
               <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
             </button>
             <div class="min-w-0">
-              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Ouverture de Bal — Mariage</h4>
+              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Peniel et Belle Ange</h4>
               <div class="flex items-center gap-2 mt-0.5">
-                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">R&amp;B Acoustique</span>
-                <span class="text-xs text-[var(--nz-muted)]">3:30</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">Rumba congolaise</span>
+                <span id="demo-time-2" class="text-xs text-[var(--nz-muted)] tabular-nums">--:--</span>
               </div>
             </div>
           </div>
-          <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars">
+          <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars transition-opacity">
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
+          </div>
+          <audio id="demo-audio-2" preload="metadata" src="/des%20extraits/peniel_et_belle_ange_Rumba_congolaise.mp3"></audio>
+        </div>
+
+        <!-- Extrait 3 : Pour ton anniversaire -->
+        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4" data-track-id="3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <button type="button" id="demo-btn-3" onclick="toggleAudioDemo(this, 3)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0 cursor-pointer" aria-label="Écouter l'extrait Pour ton anniversaire">
+              <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <div class="min-w-0">
+              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Pour ton anniversaire</h4>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">Amapiano</span>
+                <span id="demo-time-3" class="text-xs text-[var(--nz-muted)] tabular-nums">--:--</span>
+              </div>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars transition-opacity">
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
             <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
           </div>
+          <audio id="demo-audio-3" preload="metadata" src="/des%20extraits/pour%20ton%20anniversaire.mp3"></audio>
+        </div>
+
+        <!-- Extrait 4 : Reste près de moi -->
+        <div class="nz-card bg-[var(--nz-bg)] p-4 sm:p-5 rounded-[12px] border flex items-center justify-between gap-4" data-track-id="4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <button type="button" id="demo-btn-4" onclick="toggleAudioDemo(this, 4)" class="btn-primary w-11 h-11 rounded-[10px] flex items-center justify-center flex-shrink-0 cursor-pointer" aria-label="Écouter l'extrait Reste près de moi">
+              <svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <div class="min-w-0">
+              <h4 class="font-bold text-sm text-[var(--nz-text)] truncate">Reste près de moi</h4>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-[11px] px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)] text-[var(--nz-text)] font-medium">Rumba congolaise</span>
+                <span id="demo-time-4" class="text-xs text-[var(--nz-muted)] tabular-nums">--:--</span>
+              </div>
+            </div>
+          </div>
+          <div class="hidden sm:flex items-end gap-1 h-7 opacity-40 wave-bars transition-opacity">
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-6"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-4"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-7"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-3"></div>
+            <div class="w-1 bg-[var(--nz-accent)] rounded-full h-5"></div>
+          </div>
+          <audio id="demo-audio-4" preload="metadata" src="/des%20extraits/reste%20pres%20de%20moi.mp3"></audio>
         </div>
       </div>
 
@@ -633,58 +661,112 @@
       }, 900);
     }
 
-    let audioCtx = null;
-    let activeOsc = null;
+    let activeAudio = null;
     let currentBtn = null;
 
     const PLAY_SVG = '<svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
     const PAUSE_SVG = '<svg class="play-icon w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="5" x2="10" y2="19"/><line x1="14" y1="5" x2="14" y2="19"/></svg>';
 
+    function formatDemoTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '--:--';
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function resetTrackUI(btn, audio) {
+      if (btn) {
+        btn.innerHTML = PLAY_SVG;
+        const card = btn.closest('.nz-card');
+        const waveBars = card ? card.querySelector('.wave-bars') : null;
+        if (waveBars) waveBars.classList.add('opacity-40');
+      }
+      if (audio) {
+        const idMatch = (audio.id || '').match(/demo-audio-(\d+)/);
+        if (idMatch) {
+          const timeEl = document.getElementById(`demo-time-${idMatch[1]}`);
+          if (timeEl && Number.isFinite(audio.duration) && audio.duration > 0) {
+            timeEl.textContent = formatDemoTime(audio.duration);
+          }
+        }
+      }
+    }
+
+    function initAudioDemos() {
+      [1, 2, 3, 4].forEach((id) => {
+        const audio = document.getElementById(`demo-audio-${id}`);
+        const timeEl = document.getElementById(`demo-time-${id}`);
+        const btn = document.getElementById(`demo-btn-${id}`);
+        if (!audio) return;
+
+        const updateDuration = () => {
+          if (timeEl && Number.isFinite(audio.duration) && audio.duration > 0) {
+            timeEl.textContent = formatDemoTime(audio.duration);
+          }
+        };
+
+        if (audio.readyState >= 1) updateDuration();
+        audio.addEventListener('loadedmetadata', updateDuration);
+        audio.addEventListener('durationchange', updateDuration);
+
+        audio.addEventListener('timeupdate', () => {
+          if (timeEl && !audio.paused) {
+            const total = Number.isFinite(audio.duration) && audio.duration > 0
+              ? ` / ${formatDemoTime(audio.duration)}`
+              : '';
+            timeEl.textContent = `${formatDemoTime(audio.currentTime)}${total}`;
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          audio.currentTime = 0;
+          resetTrackUI(btn, audio);
+          if (activeAudio === audio) activeAudio = null;
+          if (currentBtn === btn) currentBtn = null;
+        });
+      });
+    }
+
     function toggleAudioDemo(btn, id) {
+      const audio = document.getElementById(`demo-audio-${id}`);
       const card = btn.closest('.nz-card');
       const waveBars = card ? card.querySelector('.wave-bars') : null;
+      if (!audio) return;
 
-      if (currentBtn && currentBtn !== btn) {
-        currentBtn.innerHTML = PLAY_SVG;
-        const oldCard = currentBtn.closest('.nz-card');
-        const oldWaves = oldCard ? oldCard.querySelector('.wave-bars') : null;
-        if (oldWaves) oldWaves.classList.add('opacity-40');
-        if (activeOsc) { activeOsc.stop(); activeOsc = null; }
+      if (activeAudio && activeAudio !== audio) {
+        activeAudio.pause();
+        resetTrackUI(currentBtn, activeAudio);
+        activeAudio = null;
+        currentBtn = null;
       }
 
-      if (currentBtn === btn) {
-        btn.innerHTML = PLAY_SVG;
-        if (waveBars) waveBars.classList.add('opacity-40');
-        if (activeOsc) { activeOsc.stop(); activeOsc = null; }
+      if (!audio.paused) {
+        audio.pause();
+        resetTrackUI(btn, audio);
+        activeAudio = null;
         currentBtn = null;
       } else {
         btn.innerHTML = PAUSE_SVG;
         if (waveBars) waveBars.classList.remove('opacity-40');
         currentBtn = btn;
+        activeAudio = audio;
 
-        try {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!audioCtx) audioCtx = new AudioContext();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          const baseFreq = id === 1 ? 261.63 : id === 2 ? 329.63 : 392.00;
-
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, audioCtx.currentTime + 1.5);
-          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          activeOsc = osc;
-        } catch (e) {}
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            resetTrackUI(btn, audio);
+            if (activeAudio === audio) activeAudio = null;
+            if (currentBtn === btn) currentBtn = null;
+          });
+        }
       }
     }
 
-    document.addEventListener('DOMContentLoaded', initTheme);
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      initAudioDemos();
+    });
   </script>
 </body>
 </html>

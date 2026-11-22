@@ -23,6 +23,9 @@ app.get(['/admin', '/admin/*'], (req, res) => {
   return res.redirect(302, `${ADMIN_BASE_URL}${suffix.startsWith('/') || !suffix ? suffix : '/' + suffix}`);
 });
 
+// Dossier dédié aux extraits audio de démonstration
+app.use('/des extraits', express.static(path.join(__dirname, 'des extraits'), { index: false }));
+
 // Compatibilité /public/*
 app.use('/public', express.static(PUBLIC_DIR, { index: false }));
 
