@@ -17,7 +17,7 @@
     },
     {
       "source": "/invite/(.*)",
-      "destination": "https://app.nzembo.net/invite/$1",
+      "destination": "https://app.nzembo.net/?ref=$1",
       "permanent": false
     },
     {
