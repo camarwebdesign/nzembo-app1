@@ -95,34 +95,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Comment fonctionne le paiement à 0,80 $ par crédit sur Nzembo ?",
+            "name": "Comment fonctionnent les crédits et la conversion des devises en temps réel ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "1 crédit coûte 0,80 $ USD (~2 280 CDF ou ~500 FCFA) sans abonnement. Tu recharges le montant de ton choix, chaque outil affiche son coût exact (1 à 3 crédits selon l'opération) et tes crédits n'expirent jamais."
+              "text": "L'offre fonctionne sans abonnement au tarif de base de 0,80 $ USD par crédit. Dans l'application, les montants s'affichent en temps réel dans ta devise (USD par défaut, CDF Franc Congolais, XAF, XOF, EUR, GBP, NGN, AED, etc.). Chaque outil indique son coût (gratuit pour la rédaction des paroles, 1 à 3 crédits pour l'audio/vidéo) et tes crédits n'expirent pas."
             }
           },
           {
             "@type": "Question",
-            "name": "Quels styles musicaux et quelles langues sont disponibles sur Nzembo ?",
+            "name": "Quels styles musicaux, voix et langues sont disponibles sur Nzembo ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nzembo prend en charge la Rumba congolaise, l'Afrobeat, le Ndombolo, l'Amapiano, l'Afro Trap, le Coupé-décalé, le Makossa, le Bikutsi, le Zouk, la Kizomba, le Hip-Hop, le Rap, la Trap, la Drill, le R&B, la Pop, le Gospel, le Reggae, le Jazz et le Lo-fi en français, lingala, swahili, kikongo, tshiluba, anglais, espagnol et portugais."
+              "text": "20 styles sont intégrés : Rumba congolaise, Afrobeat, Ndombolo, Coupé-Décalé, Amapiano, Afro-Trap, Makossa, Bikutsi, Zouk / Kizomba, Bongo Flava, Hip-Hop / Rap, Trap / Drill, R&B / Soul, Acoustique / Soul, Pop Moderne, Gospel Urbain, Reggae / Dancehall, Jazz / Blues, Lo-Fi Hip-Hop et style libre. Plus de 65 langues sont supportées avec combinaison langue principale et langue secondaire, choix du genre vocal, du timbre ou de ta propre voix enregistrée."
             }
           },
           {
             "@type": "Question",
-            "name": "Comment écouter, partager et télécharger ma chanson IA ?",
+            "name": "Puis-je uploader ma propre photo comme pochette d'album ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Dès la génération terminée (environ 2 minutes), le morceau apparaît dans ton espace Mes créations pour écoute immédiate, téléchargement audio/WAV, génération de clip vidéo MP4 et partage par lien direct."
+              "text": "Oui. Lors de la création ou depuis Mes créations, tu peux soit laisser l'application générer une pochette assortie au style musical, soit uploader ta propre image (JPG, PNG ou WEBP jusqu'à 10 Mo) avec recadrage carré 1:1 automatique et optimisation HD."
             }
           },
           {
             "@type": "Question",
-            "name": "Quels sont les moyens de paiement acceptés en RDC, en Afrique francophone et à l'international ?",
+            "name": "Comment fonctionnent l'écoute, le partage par lien direct, Explorer et les favoris ?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Les paiements s'effectuent par Mobile Money (M-Pesa, Orange Money, Airtel Money, MTN, Wave, Moov) ainsi que par carte bancaire Visa et Mastercard."
+              "text": "Tes créations s'affichent avec leur durée réelle dans Mes créations pour écoute, téléchargement (audio, WAV, clip MP4) ou partage par lien direct écoutable sans compte. Sur Explorer, l'écoute communautaire est libre sans téléchargement des titres d'autrui, avec compteur d'écoutes réel validé après environ 25 secondes d'écoute active et ajout manuel dans Mes favoris."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment fonctionnent le parrainage et les notifications ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chaque compte dispose d'un code et lien d'invitation unique qui pré-remplit automatiquement le code de parrainage à l'inscription et rapporte 0,1 crédit offert par crédit acheté par tes filleuls. La boîte de notifications intégrée avec compteur et alerte sonore discrète signale l'arrivée de chaque morceau ou paiement."
             }
           }
         ]
@@ -311,10 +319,10 @@
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--nz-muted)]" aria-label="Navigation principale">
         <a href="#exemples" class="hover:text-[var(--nz-text)] transition-colors">Exemples</a>
-        <a href="#styles" class="hover:text-[var(--nz-text)] transition-colors">Styles &amp; Outils IA</a>
+        <a href="#fonctionnalites" class="hover:text-[var(--nz-text)] transition-colors">Fonctionnalités</a>
         <a href="#occasions" class="hover:text-[var(--nz-text)] transition-colors">Occasions</a>
         <a href="#tarifs" class="hover:text-[var(--nz-text)] transition-colors">Tarifs</a>
-        <a href="https://app.nzembo.net/explorer" class="hover:text-[var(--nz-text)] transition-colors">Explorer</a>
+        <a href="https://app.nzembo.net/#explorer" class="hover:text-[var(--nz-text)] transition-colors">Explorer</a>
         <a href="#faq" class="hover:text-[var(--nz-text)] transition-colors">FAQ</a>
       </nav>
 
@@ -330,7 +338,7 @@
           Connexion
         </a>
 
-        <a href="https://app.nzembo.net/studio" class="btn-primary px-4 py-2.5 rounded-[12px] font-bold text-sm flex items-center gap-2">
+        <a href="https://app.nzembo.net/" class="btn-primary px-4 py-2.5 rounded-[12px] font-bold text-sm flex items-center gap-2">
           <span>Créer une chanson</span>
         </a>
       </div>
@@ -345,24 +353,24 @@
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--nz-border)] bg-[var(--nz-surface)] mb-6">
         <span class="w-2 h-2 rounded-full bg-[var(--nz-accent)]"></span>
         <span class="text-xs sm:text-sm font-medium text-[var(--nz-muted)]">
-          Studio musical IA — Rumba congolaise, Afrobeat, Ndombolo, Amapiano &amp; Rap
+          20 styles musicaux • Rumba congolaise, Afrobeat, Ndombolo, Amapiano &amp; Rap
         </span>
       </div>
 
       <!-- H1 -->
       <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-5 text-[var(--nz-text)]">
-        Crée une vraie chanson sur mesure par intelligence artificielle
+        Crée une vraie chanson sur mesure pour tes proches
       </h1>
 
       <!-- Subtitle -->
       <p class="text-base sm:text-lg text-[var(--nz-muted)] max-w-2xl mx-auto mb-8 leading-relaxed">
-        Générateur de musique IA en ligne en français, lingala et langues internationales pour la RDC, l'Afrique francophone et le monde : compose des chansons personnalisées avec paroles, voix, instrumentaux, beats, remix et covers IA.
+        Raconte ton histoire, choisis un style, associe deux langues, règle la voix, ajoute ta photo en pochette et reçois un morceau chanté prêt à écouter et partager.
       </p>
 
       <!-- Buttons -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-10">
         <a href="https://app.nzembo.net/" class="btn-primary px-7 py-3.5 rounded-[12px] font-bold text-base flex items-center gap-2.5 w-full sm:w-auto justify-center">
-          <span>Ouvrir le studio Nzembo</span>
+          <span>Ouvrir l'application Nzembo</span>
         </a>
         <a href="#exemples" class="px-7 py-3.5 rounded-[12px] font-semibold text-base border border-[var(--nz-border)] bg-[var(--nz-surface)] text-[var(--nz-text)] hover:bg-[var(--nz-track)] transition-colors w-full sm:w-auto text-center">
           <span>Écouter des extraits</span>
@@ -371,11 +379,11 @@
 
       <!-- Informations concrètes -->
       <div class="inline-flex flex-wrap items-center justify-center gap-3 text-xs text-[var(--nz-muted)] py-1.5 px-4 rounded-xl bg-[var(--nz-surface)] border border-[var(--nz-border)]">
-        <span>Paroles, voix solo et instrumentaux IA</span>
+        <span>Paroles, voix, instrumentaux, covers &amp; remix</span>
         <span class="w-1 h-1 rounded-full bg-[var(--nz-border)]" aria-hidden="true"></span>
-        <span>Français, Lingála, Swahili, Anglais</span>
+        <span>65+ langues (Français, Lingála, Swahili, Anglais...)</span>
         <span class="w-1 h-1 rounded-full bg-[var(--nz-border)]" aria-hidden="true"></span>
-        <span>RDC, Afrique francophone &amp; Monde</span>
+        <span>Pochette perso 1:1 &amp; lien direct</span>
       </div>
     </div>
   </section>
@@ -384,9 +392,9 @@
   <section class="py-16 px-4 max-w-5xl mx-auto">
     <div class="text-center mb-12">
       <h2 class="text-2xl sm:text-3xl font-bold mb-2 text-[var(--nz-text)]">
-        Trois étapes, de l'idée à la chanson
+        Trois étapes, de ton histoire à la chanson partagée
       </h2>
-      <p class="text-sm text-[var(--nz-muted)]">Un déroulé simple, pensé pour écouter et partager sans complication.</p>
+      <p class="text-sm text-[var(--nz-muted)]">Un parcours guidé fidèle à tes choix créatifs, sans aucune connaissance musicale requise.</p>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
@@ -395,9 +403,9 @@
         <div class="w-10 h-10 rounded-[10px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center font-bold text-sm mb-4">
           1
         </div>
-        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">Raconte ton histoire</h3>
+        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">Personnalise l'histoire &amp; les langues</h3>
         <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
-          Indique le prénom de la personne, l'événement et tes souvenirs marquants. Choisis le style : Rumba congolaise, Afrobeat, Ndombolo, R&amp;B ou Amapiano.
+          Choisis l'occasion, l'un des 20 styles musicaux, indique le destinataire, raconte ton contexte et combine une langue principale avec une langue secondaire pour les refrains.
         </p>
       </div>
 
@@ -406,9 +414,9 @@
         <div class="w-10 h-10 rounded-[10px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center font-bold text-sm mb-4">
           2
         </div>
-        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">La chanson prend forme</h3>
+        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">Régle voix, timbres &amp; pochette</h3>
         <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
-          Les paroles se rédigent, les instruments s'arrangent (guitares, basse, percussions) et une voix harmonieuse interprète ton morceau.
+          Sélectionne le genre vocal, le timbre (ou enregistre ta propre voix), importe ta photo recadrée automatiquement en pochette carrée 1:1 et lance la composition.
         </p>
       </div>
 
@@ -417,9 +425,9 @@
         <div class="w-10 h-10 rounded-[10px] bg-[var(--nz-accent-soft)] text-[var(--nz-accent)] flex items-center justify-center font-bold text-sm mb-4">
           3
         </div>
-        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">Écoute et partage</h3>
+        <h3 class="text-base font-bold text-[var(--nz-text)] mb-2">Écoute, partage &amp; publie sur Explorer</h3>
         <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
-          Ta chanson est prête en 2 minutes environ. Tu peux l'écouter sur place et télécharger le fichier audio pour l'envoyer sur WhatsApp ou le diffuser lors de la fête.
+          Reçois une alerte discrète dès que le titre est prêt dans « Mes créations », télécharge l'audio/WAV/vidéo MP4 ou envoie un lien direct écoutable sans inscription.
         </p>
       </div>
     </div>
@@ -609,64 +617,46 @@
     </div>
   </section>
 
-  <!-- STUDIO IA & STYLES MUSICAUX -->
-  <section id="styles" class="py-20 px-4 bg-[var(--nz-surface)] border-y border-[var(--nz-border)] transition-colors">
-    <div class="max-w-5xl mx-auto space-y-10">
-      <div class="text-center max-w-3xl mx-auto">
+  <!-- FONCTIONNALITÉS RÉELLES DE L'APPLICATION -->
+  <section id="fonctionnalites" class="py-20 px-4 bg-[var(--nz-surface)] border-y border-[var(--nz-border)] transition-colors">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
         <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 text-[var(--nz-text)]">
-          Studio musical IA : paroles, instrumentaux, covers &amp; styles musicaux
+          Tout ce que l'application Nzembo propose aujourd'hui
         </h2>
-        <p class="text-sm text-[var(--nz-muted)] leading-relaxed">
-          Conçu en français, lingala et langues internationales pour les créateurs en République démocratique du Congo (RDC), en Afrique francophone et dans le monde entier.
+        <p class="text-sm text-[var(--nz-muted)] max-w-2xl mx-auto">
+          Du premier couplet jusqu'au partage sur WhatsApp : des outils complets, conçus pour créer sans compétence technique.
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-5">
-        <article class="nz-card bg-[var(--nz-bg)] p-5 rounded-[12px] border space-y-2.5">
-          <h3 class="font-bold text-base text-[var(--nz-text)]">Générateur de chansons &amp; paroles IA</h3>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="nz-card bg-[var(--nz-bg)] p-6 rounded-[12px] border text-left space-y-2">
+          <h3 class="text-base font-bold text-[var(--nz-text)]">Studio complet &amp; 11 outils créatifs</h3>
           <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
-            Écris des paroles sur mesure ou laisse l'IA rédiger couplets et refrains en lingala, français, swahili ou anglais, avec création d'instrumentaux, beats, remix, covers IA, pochette HD et clip vidéo MP4.
+            Compose une chanson originale, rédige des paroles gratuitement selon ton histoire, crée une pochette HD, réalise une reprise / cover ou un remix club, sépare la voix et l'instrumental (Stems), prolonge un morceau, pose une voix sur instru ou exporte en WAV et vidéo MP4.
           </p>
-          <a href="https://app.nzembo.net/studio" class="inline-block text-xs font-bold text-[var(--nz-accent)] hover:underline pt-1">Explorer les 12 outils studio →</a>
-        </article>
+        </div>
 
-        <article class="nz-card bg-[var(--nz-bg)] p-5 rounded-[12px] border space-y-2.5">
-          <h3 class="font-bold text-base text-[var(--nz-text)]">Styles africains &amp; tropicaux</h3>
+        <div class="nz-card bg-[var(--nz-bg)] p-6 rounded-[12px] border text-left space-y-2">
+          <h3 class="text-base font-bold text-[var(--nz-text)]">20 styles, bilinguisme, voix &amp; pochette photo</h3>
           <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
-            Rythmes authentiques et sonorités modernes :
+            Choisis parmi 20 styles (Rumba congolaise, Afrobeat, Ndombolo, Amapiano, Coupé-décalé, Afro-Trap, Makossa, Bikutsi, Zouk, Kizomba, Hip-Hop, Rap, Trap, Drill, R&amp;B, Pop, Gospel, Reggae, Jazz, Lo-fi), associe langue principale et langue secondaire (65+ langues dont Français et Lingála), règle genre/timbre vocal ou ta propre voix, et importe ta photo recadrée en carré 1:1.
           </p>
-          <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--nz-text)]">
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Rumba congolaise</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Afrobeat</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Ndombolo</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Amapiano</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Afro Trap</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Coupé-décalé</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Makossa</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Bikutsi</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Zouk</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Kizomba</span>
-          </div>
-        </article>
+        </div>
 
-        <article class="nz-card bg-[var(--nz-bg)] p-5 rounded-[12px] border space-y-2.5">
-          <h3 class="font-bold text-base text-[var(--nz-text)]">Styles urbains &amp; internationaux</h3>
+        <div class="nz-card bg-[var(--nz-bg)] p-6 rounded-[12px] border text-left space-y-2">
+          <h3 class="text-base font-bold text-[var(--nz-text)]">Explorer, Favoris &amp; partage par lien direct</h3>
           <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
-            Instrus percutantes, harmonies vocales et ambiances acoustiques :
+            Découvre les morceaux publiés sur Explorer avec un compteur d'écoutes réel, ajoute manuellement tes coups de cœur à « Mes favoris » et envoie un lien direct pour que tes proches écoutent instantanément ta chanson en streaming, même sans créer de compte.
           </p>
-          <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-[var(--nz-text)]">
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Hip-Hop</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Rap</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Trap</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Drill</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">R&amp;B</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Pop</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Gospel</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Reggae</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Jazz</span>
-            <span class="px-2 py-0.5 rounded-[6px] bg-[var(--nz-track)]">Lo-fi</span>
-          </div>
-        </article>
+        </div>
+
+        <div class="nz-card bg-[var(--nz-bg)] p-6 rounded-[12px] border text-left space-y-2">
+          <h3 class="text-base font-bold text-[var(--nz-text)]">Crédits multi-devises, Parrainage &amp; Notifications</h3>
+          <p class="text-xs text-[var(--nz-muted)] leading-relaxed">
+            Recharge à l'usage dès 0,80 $ USD avec conversion en temps réel en CDF et plus de 30 devises, suis tes créations via la boîte de notifications avec alerte sonore discrète, et partage ton code d'invitation unique pour recevoir 10 % en crédits utilisables ou convertibles.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -675,10 +665,10 @@
   <section id="tarifs" class="py-20 px-4 max-w-4xl mx-auto">
     <div class="text-center mb-12">
       <h2 class="text-2xl sm:text-3xl font-extrabold mb-2 text-[var(--nz-text)]">
-        Tarification claire : 0,80 $ par crédit
+        Tarification claire : 0,80 $ USD par crédit
       </h2>
       <p class="text-[var(--nz-muted)] max-w-lg mx-auto text-sm">
-        Sans abonnement. Tu achètes uniquement les crédits dont tu as besoin : <strong class="text-[var(--nz-text)]">1 crédit = 0,80 $ USD</strong> (~2 280 CDF ou ~500 FCFA).
+        Sans abonnement. Tu achètes exactement le nombre de crédits souhaité avec <strong class="text-[var(--nz-text)]">conversion en temps réel</strong> (USD par défaut, CDF et 30+ devises).
       </p>
     </div>
 
@@ -688,11 +678,11 @@
         <div class="text-center pb-5 border-b border-[var(--nz-border)]">
           <p class="text-xs font-semibold text-[var(--nz-muted)] uppercase tracking-wide">Paiement à l'usage</p>
           <div class="flex items-baseline justify-center gap-1.5 mt-2">
-            <span class="text-4xl sm:text-5xl font-extrabold text-[var(--nz-text)] tracking-tight">0,80 $</span>
+            <span class="text-4xl sm:text-5xl font-extrabold text-[var(--nz-text)] tracking-tight">$0.80</span>
             <span class="text-xs font-bold text-[var(--nz-accent)] uppercase">/ crédit</span>
           </div>
           <p class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-1">
-            ~2 280 Francs Congolais (CDF) / ~500 FCFA
+            Affichage et conversion en direct vers CDF, XAF, XOF, EUR et 30+ devises
           </p>
         </div>
 
@@ -700,19 +690,19 @@
         <div class="py-5 space-y-3 text-xs sm:text-sm text-[var(--nz-muted)]">
           <div class="flex items-start gap-2.5">
             <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong class="text-[var(--nz-text)]">Chanson complète :</strong> paroles rédigées, arrangement instrumental et voix chantée.</span>
+            <span><strong class="text-[var(--nz-text)]">Chanson complète :</strong> paroles, voix (ou empreinte vocale), arrangement et pochette (générée ou photo perso).</span>
           </div>
           <div class="flex items-start gap-2.5">
             <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong class="text-[var(--nz-text)]">Outils de création :</strong> reprises, remix de style, voix sur instrumental, vidéo MP4 et export WAV.</span>
+            <span><strong class="text-[var(--nz-text)]">Outils studio :</strong> covers, remix club, séparation vocale, voix sur instru, clip vidéo MP4 et export WAV.</span>
           </div>
           <div class="flex items-start gap-2.5">
             <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong class="text-[var(--nz-text)]">Téléchargement direct :</strong> fichier prêt pour l'écoute ou l'envoi sur WhatsApp.</span>
+            <span><strong class="text-[var(--nz-text)]">Écoute, téléchargement &amp; lien direct :</strong> partage l'écoute directe de tes titres sans compte requis.</span>
           </div>
           <div class="flex items-start gap-2.5">
             <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span><strong class="text-[var(--nz-text)]">Crédits sans date d'expiration :</strong> utilise ton solde à ton propre rythme.</span>
+            <span><strong class="text-[var(--nz-text)]">Crédits durables :</strong> sans expiration et automatiquement restitués en cas d'échec technique.</span>
           </div>
         </div>
 
@@ -736,7 +726,7 @@
           Questions fréquentes
         </h2>
         <p class="text-[var(--nz-muted)] text-sm">
-          Tout savoir sur les crédits, les styles et tes fichiers audio.
+          Tout savoir sur la création musicale, les pochettes, le partage et les crédits sur Nzembo.
         </p>
       </div>
 
@@ -745,45 +735,57 @@
         <!-- Q1 -->
         <details class="py-3.5 group cursor-pointer" open>
           <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
-            <span>Comment fonctionne le paiement à 0,80 $ par crédit ?</span>
+            <span>Comment fonctionnent les crédits et la conversion des devises en temps réel ?</span>
             <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed">
-            <p>1 crédit coûte 0,80 $ USD (~2 280 CDF ou ~500 FCFA). Tu recharges le montant de ton choix. Chaque outil affiche son coût exact (1 à 3 crédits selon l'opération). Tes crédits n'expirent pas.</p>
+            <p>L'offre fonctionne sans abonnement au tarif de base de 0,80 $ USD par crédit. Dans l'application, les montants s'affichent en temps réel dans ta devise (USD par défaut, CDF Franc Congolais, XAF, XOF, EUR, GBP, NGN, AED, etc.). Chaque outil indique son coût (gratuit pour la rédaction des paroles, 1 à 3 crédits pour l'audio/vidéo). Tes crédits n'expirent pas.</p>
           </div>
         </details>
 
         <!-- Q2 -->
         <details class="py-3.5 group cursor-pointer">
           <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
-            <span>Quels styles musicaux et quelles langues sont disponibles ?</span>
+            <span>Quels styles musicaux, voix et langues sont disponibles sur Nzembo ?</span>
             <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed space-y-1.5">
-            <p>Les styles couvrent la Rumba congolaise, l'Afrobeat, le Ndombolo, l'Amapiano, l'Afro Trap, le Coupé-décalé, le Makossa, le Bikutsi, le Zouk, la Kizomba, le Hip-Hop, le Rap, la Trap, la Drill, le R&amp;B, la Pop, le Gospel, le Reggae, le Jazz et le Lo-fi.</p>
-            <p>Tu peux faire chanter les paroles en Lingála, Français, Swahili, Kikongo, Tshiluba, Anglais, Espagnol ou Portugais, avec la possibilité d'associer une langue secondaire pour les refrains.</p>
+            <p>20 styles sont intégrés : Rumba congolaise, Afrobeat, Ndombolo, Coupé-Décalé, Amapiano, Afro-Trap, Makossa, Bikutsi, Zouk / Kizomba, Bongo Flava, Hip-Hop / Rap, Trap / Drill, R&amp;B / Soul, Acoustique / Soul, Pop Moderne, Gospel Urbain, Reggae / Dancehall, Jazz / Blues, Lo-Fi Hip-Hop et style libre.</p>
+            <p>Tu peux choisir parmi plus de 65 langues (Lingála, Français, Swahili, Kikongo, Tshiluba, Wolof, Yoruba, Anglais, Espagnol, Portugais...) et même combiner une langue principale avec une langue secondaire pour les refrains, tout en sélectionnant le genre vocal, le timbre (Alto, Soprano, Basse, Baryton, Ténor...) ou ta propre voix enregistrée.</p>
           </div>
         </details>
 
         <!-- Q3 -->
         <details class="py-3.5 group cursor-pointer">
           <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
-            <span>Comment écouter et télécharger ma chanson ?</span>
+            <span>Puis-je uploader ma propre photo comme pochette d'album ?</span>
             <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed">
-            <p>Dès que la création est terminée, ton morceau apparaît dans ton espace « Mes créations ». Tu peux l'écouter directement dans l'application et télécharger le fichier audio sans surcoût.</p>
+            <p>Oui. Lors de la création ou depuis « Mes créations », tu peux soit laisser l'application générer une pochette assortie au style musical, soit uploader ta propre image (JPG, PNG ou WEBP jusqu'à 10 Mo) avec recadrage carré 1:1 automatique et optimisation HD.</p>
           </div>
         </details>
 
         <!-- Q4 -->
         <details class="py-3.5 group cursor-pointer">
           <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
-            <span>Quels sont les moyens de paiement acceptés ?</span>
+            <span>Comment fonctionnent l'écoute, le partage par lien direct, Explorer et les favoris ?</span>
+            <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed space-y-1.5">
+            <p>Tes créations terminées s'affichent avec leur durée réelle dans « Mes créations », où tu peux les écouter, les télécharger (audio, WAV, clip vidéo MP4) ou générer un lien de partage direct : toute personne qui clique sur ton lien écoute la chanson immédiatement sans même devoir créer de compte.</p>
+            <p>Sur l'espace Explorer, tu écoutes librement les chansons publiées par la communauté (sans téléchargement des titres d'autrui), avec un compteur d'écoutes réel validé après environ 25 secondes d'écoute active et un ajout manuel à « Mes favoris ».</p>
+          </div>
+        </details>
+
+        <!-- Q5 -->
+        <details class="py-3.5 group cursor-pointer">
+          <summary class="font-bold text-[var(--nz-text)] flex justify-between items-center list-none text-sm">
+            <span>Comment fonctionnent le parrainage et les notifications ?</span>
             <svg class="w-4 h-4 text-[var(--nz-muted)] transition-transform group-open:rotate-180 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </summary>
           <div class="text-xs text-[var(--nz-muted)] mt-2.5 leading-relaxed">
-            <p>Les recharges s'effectuent par Mobile Money (M-Pesa, Orange Money, Airtel Money, MTN, Wave, Moov) ainsi que par carte bancaire Visa et Mastercard.</p>
+            <p>Chaque compte dispose d'un code et d'un lien d'invitation unique qui pré-remplit automatiquement le code de parrainage à l'inscription : tu gagnes 0,1 crédit offert pour chaque crédit acheté par tes filleuls (utilisables pour créer ou retirables). La boîte de notifications intégrée avec compteur et son discret t'informe dès qu'un morceau est prêt ou qu'un paiement est validé.</p>
           </div>
         </details>
 
@@ -798,17 +800,17 @@
         Prêt à créer une chanson pour un proche ?
       </h2>
       <p class="text-[var(--nz-muted)] text-base mb-7">
-        Raconte ton histoire en quelques lignes et laisse la musique prendre forme.
+        Raconte ton histoire en quelques lignes, choisis ton style et ta pochette, et reçois ton morceau sur mesure.
       </p>
       <a href="https://app.nzembo.net/" class="btn-primary px-8 py-3.5 rounded-[12px] font-bold text-base inline-flex items-center gap-2">
         <span>Créer ma chanson</span>
       </a>
-      <p class="text-xs text-[var(--nz-muted)] mt-3">Inscription rapide par e-mail pour accéder à l'application Nzembo.</p>
+      <p class="text-xs text-[var(--nz-muted)] mt-3">Inscription rapide par e-mail sur app.nzembo.net.</p>
     </div>
   </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- FOOTER ORIGINAL ÉPURÉ -->
   <footer class="border-t border-[var(--nz-border)] py-12 px-4 text-center text-sm text-[var(--nz-muted)] transition-colors">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-2.5">
@@ -819,12 +821,9 @@
           </svg>
         </span>
         <span class="font-extrabold tracking-tight text-[var(--nz-text)] text-lg">Nzembo</span>
-        <span>— Studio musical IA &amp; chansons sur mesure.</span>
+        <span>— Des chansons sur mesure pour chaque moment.</span>
       </div>
-      <div class="flex flex-wrap items-center justify-center gap-5 text-xs">
-        <a href="https://app.nzembo.net/" class="hover:text-[var(--nz-text)] transition-colors">Application Studio</a>
-        <a href="https://app.nzembo.net/explorer" class="hover:text-[var(--nz-text)] transition-colors">Explorer</a>
-        <a href="https://app.nzembo.net/tarifs" class="hover:text-[var(--nz-text)] transition-colors">Tarifs</a>
+      <div class="flex items-center gap-6 text-xs">
         <a href="/confidentialite" class="hover:text-[var(--nz-text)] transition-colors">Confidentialité</a>
         <a href="/conditions" class="hover:text-[var(--nz-text)] transition-colors">Conditions Générales</a>
         <a href="mailto:contact@nzembo.net" class="hover:text-[var(--nz-text)] transition-colors">contact@nzembo.net</a>
