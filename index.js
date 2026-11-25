@@ -32,6 +32,24 @@ app.use('/public', express.static(PUBLIC_DIR, { index: false }));
 // Fichiers statiques de la Landing Page
 app.use(express.static(PUBLIC_DIR, { index: false }));
 
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain; charset=utf-8');
+  return res.sendFile(path.join(PUBLIC_DIR, 'robots.txt'));
+});
+
+app.get('/sitemap.xml', (_req, res) => {
+  res.type('application/xml; charset=utf-8');
+  return res.sendFile(path.join(PUBLIC_DIR, 'sitemap.xml'));
+});
+
+app.get(['/confidentialite', '/confidentialite.html'], (_req, res) => {
+  return res.sendFile(path.join(PUBLIC_DIR, 'confidentialite.html'));
+});
+
+app.get(['/conditions', '/conditions.html'], (_req, res) => {
+  return res.sendFile(path.join(PUBLIC_DIR, 'conditions.html'));
+});
+
 // Point d'entrée principal
 app.get('/', (_req, res) => {
   return res.sendFile(path.join(PUBLIC_DIR, 'landing.html'));

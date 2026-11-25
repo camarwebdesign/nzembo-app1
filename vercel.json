@@ -37,6 +37,14 @@
       "destination": "/$1"
     },
     {
+      "source": "/confidentialite",
+      "destination": "/confidentialite.html"
+    },
+    {
+      "source": "/conditions",
+      "destination": "/conditions.html"
+    },
+    {
       "source": "/",
       "destination": "/landing.html"
     }
