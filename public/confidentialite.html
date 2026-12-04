@@ -37,59 +37,95 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function(){try{var s=localStorage.getItem('nzembo_theme');if(s==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();
+  </script>
+  <script src="/offline-guard.js" defer></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root { --nz-bg:#FAFAF7; --nz-surface:#FFFFFF; --nz-border:#E4E7E1; --nz-text:#13261F; --nz-muted:#5B6B63; --nz-accent:#E8A317; --nz-on-accent:#1B1405; }
-    html.dark { --nz-bg:#0E1B17; --nz-surface:#16271F; --nz-border:#243A30; --nz-text:#F3EFE4; --nz-muted:#9DB0A6; --nz-accent:#F5B83D; --nz-on-accent:#1B1405; }
-    body { font-family:'Figtree',system-ui,sans-serif; background:var(--nz-bg); color:var(--nz-text); }
+    :root { --nz-bg:#FAFAF7; --nz-surface:#FFFFFF; --nz-border:#E4E7E1; --nz-text:#13261F; --nz-muted:#5B6B63; --nz-accent:#E8A317; --nz-accent-hover:#D4920F; --nz-on-accent:#1B1405; }
+    html.dark { --nz-bg:#0E1B17; --nz-surface:#16271F; --nz-border:#243A30; --nz-text:#F3EFE4; --nz-muted:#9DB0A6; --nz-accent:#F5B83D; --nz-accent-hover:#E5A72B; --nz-on-accent:#1B1405; }
+    html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+    body { font-family:'Figtree',system-ui,sans-serif; background:var(--nz-bg); color:var(--nz-text); overflow-x: clip; }
+    img, svg { max-width: 100%; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="border-b border-[var(--nz-border)] bg-[var(--nz-bg)]/95 backdrop-blur-md py-4 px-4 sm:px-8">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-full bg-[#F5B83D] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="-1 0 26 24" fill="none" stroke="#1B1405" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l12 18V3"/></svg>
+  <header class="sticky top-0 z-40 border-b border-[var(--nz-border)] bg-[var(--nz-bg)]/95 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="/" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#F5B83D] flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="-1 0 26 24" fill="none" stroke="#1B1405" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l12 18V3"/></svg>
         </span>
-        <span class="text-lg font-extrabold">Nzembo</span>
+        <span class="text-base sm:text-lg font-extrabold tracking-tight">Nzembo</span>
       </a>
-      <nav class="flex items-center gap-4 text-xs sm:text-sm font-semibold text-[var(--nz-muted)]">
-        <a href="/" class="hover:text-[var(--nz-text)]">Accueil</a>
-        <a href="https://app.nzembo.net/explorer" class="hover:text-[var(--nz-text)]">Explorer</a>
-        <a href="https://app.nzembo.net/" class="px-3.5 py-2 rounded-xl bg-[var(--nz-accent)] text-[var(--nz-on-accent)] font-bold">Créer une chanson</a>
+      <nav class="hidden sm:flex items-center gap-5 text-sm font-semibold text-[var(--nz-muted)]" aria-label="Navigation principale">
+        <a href="/" class="hover:text-[var(--nz-text)] transition-colors whitespace-nowrap">Accueil</a>
+        <a href="https://app.nzembo.net/explorer" class="hover:text-[var(--nz-text)] transition-colors whitespace-nowrap">Explorer</a>
+        <a href="/conditions" class="hover:text-[var(--nz-text)] transition-colors whitespace-nowrap">Conditions</a>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://app.nzembo.net/" class="px-3 sm:px-4 py-2 rounded-xl bg-[var(--nz-accent)] hover:bg-[var(--nz-accent-hover)] text-[var(--nz-on-accent)] text-xs sm:text-sm font-bold whitespace-nowrap transition-colors">
+          <span class="sm:hidden">Créer</span>
+          <span class="hidden sm:inline">Créer une chanson</span>
+        </a>
+        <button type="button" id="legal-menu-toggle" onclick="toggleLegalMenu()" class="sm:hidden w-9 h-9 rounded-xl border border-[var(--nz-border)] bg-[var(--nz-surface)] flex items-center justify-center text-[var(--nz-text)] cursor-pointer" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="legal-mobile-menu">
+          <svg id="legal-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg id="legal-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="legal-mobile-menu" class="hidden sm:hidden border-t border-[var(--nz-border)] bg-[var(--nz-surface)] px-4 py-3">
+      <nav class="flex flex-col gap-1 text-sm font-semibold text-[var(--nz-text)]" aria-label="Menu mobile">
+        <a href="/" class="py-2 px-3 rounded-lg hover:bg-[var(--nz-bg)]">Accueil</a>
+        <a href="https://app.nzembo.net/explorer" class="py-2 px-3 rounded-lg hover:bg-[var(--nz-bg)]">Explorer</a>
+        <a href="/conditions" class="py-2 px-3 rounded-lg hover:bg-[var(--nz-bg)]">Conditions Générales</a>
       </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-3xl mx-auto w-full px-4 py-12 space-y-8">
+  <main class="flex-1 max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6 sm:space-y-8">
     <div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Politique de Confidentialité de Nzembo</h1>
-      <p class="text-sm text-[var(--nz-muted)]">Dernière mise à jour : 25 novembre 2026 — Applicable à nzembo.net et app.nzembo.net.</p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-3 leading-tight">Politique de Confidentialité de Nzembo</h1>
+      <p class="text-xs sm:text-sm text-[var(--nz-muted)]">Dernière mise à jour : 25 novembre 2026 — Applicable à nzembo.net et app.nzembo.net.</p>
     </div>
 
-    <section class="bg-[var(--nz-surface)] p-6 rounded-2xl border border-[var(--nz-border)] space-y-4 text-sm leading-relaxed text-[var(--nz-muted)]">
-      <h2 class="text-lg font-bold text-[var(--nz-text)]">1. Données collectées</h2>
+    <section class="bg-[var(--nz-surface)] p-4 sm:p-6 md:p-8 rounded-2xl border border-[var(--nz-border)] space-y-4 text-xs sm:text-sm leading-relaxed text-[var(--nz-muted)] break-words">
+      <h2 class="text-base sm:text-lg font-bold text-[var(--nz-text)]">1. Données collectées</h2>
       <p>Nzembo collecte uniquement les informations nécessaires à la création et à la sécurisation de votre espace créateur (nom, adresse e-mail, historique de crédits et créations musicales enregistrées).</p>
 
-      <h2 class="text-lg font-bold text-[var(--nz-text)] pt-2">2. Confidentialité de vos chansons et paroles</h2>
+      <h2 class="text-base sm:text-lg font-bold text-[var(--nz-text)] pt-2">2. Confidentialité de vos chansons et paroles</h2>
       <p>Toutes les chansons générées dans « Mes créations » restent strictement privées dans votre compte tant que vous ne choisissez pas volontairement de les publier sur Explorer ou de partager un lien d'écoute.</p>
 
-      <h2 class="text-lg font-bold text-[var(--nz-text)] pt-2">3. Paiements et sécurité</h2>
+      <h2 class="text-base sm:text-lg font-bold text-[var(--nz-text)] pt-2">3. Paiements et sécurité</h2>
       <p>Les transactions par Mobile Money et carte bancaire sont traitées via des prestataires de paiement sécurisés. Nzembo ne stocke jamais vos codes PIN Mobile Money ni vos numéros complets de carte bancaire.</p>
 
-      <h2 class="text-lg font-bold text-[var(--nz-text)] pt-2">4. Contact</h2>
-      <p>Pour toute demande d'accès ou de suppression de compte, contactez l'équipe Nzembo à <a href="mailto:contact@nzembo.net" class="text-[var(--nz-accent)] font-semibold hover:underline">contact@nzembo.net</a>.</p>
+      <h2 class="text-base sm:text-lg font-bold text-[var(--nz-text)] pt-2">4. Contact</h2>
+      <p>Pour toute demande d'accès ou de suppression de compte, contactez l'équipe Nzembo à <a href="mailto:contact@nzembo.net" class="text-[var(--nz-accent)] font-semibold hover:underline break-all">contact@nzembo.net</a>.</p>
     </section>
   </main>
 
-  <footer class="border-t border-[var(--nz-border)] py-8 px-4 text-center text-xs text-[var(--nz-muted)]">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-5">
-      <a href="/" class="hover:text-[var(--nz-text)]">Accueil Nzembo</a>
-      <a href="/conditions" class="hover:text-[var(--nz-text)]">Conditions Générales</a>
-      <a href="https://app.nzembo.net/explorer" class="hover:text-[var(--nz-text)]">Explorer</a>
-      <a href="https://app.nzembo.net/tarifs" class="hover:text-[var(--nz-text)]">Tarifs</a>
+  <footer class="border-t border-[var(--nz-border)] py-8 px-4 sm:px-6 text-center text-xs text-[var(--nz-muted)]">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5">
+      <a href="/" class="hover:text-[var(--nz-text)] transition-colors">Accueil Nzembo</a>
+      <a href="/conditions" class="hover:text-[var(--nz-text)] transition-colors">Conditions Générales</a>
+      <a href="https://app.nzembo.net/explorer" class="hover:text-[var(--nz-text)] transition-colors">Explorer</a>
+      <a href="https://app.nzembo.net/tarifs" class="hover:text-[var(--nz-text)] transition-colors">Tarifs</a>
     </div>
     <p class="mt-4">© 2026 Nzembo. Tous droits réservés.</p>
   </footer>
+  <script>
+    function toggleLegalMenu() {
+      var m = document.getElementById('legal-mobile-menu');
+      var b = document.getElementById('legal-menu-toggle');
+      var o = document.getElementById('legal-icon-open');
+      var c = document.getElementById('legal-icon-close');
+      if (!m) return;
+      var hidden = m.classList.toggle('hidden');
+      if (b) b.setAttribute('aria-expanded', String(!hidden));
+      if (o) o.classList.toggle('hidden', !hidden);
+      if (c) c.classList.toggle('hidden', hidden);
+    }
+  </script>
 </body>
 </html>

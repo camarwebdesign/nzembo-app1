@@ -1,5 +1,5 @@
 // Nzembo Landing Service Worker (écran hors ligne personnalisé)
-const CACHE_NAME = 'nzembo-landing-cache-v1';
+const CACHE_NAME = 'nzembo-landing-cache-v2';
 const STATIC_ASSETS = ['/offline.html', '/404.html', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
