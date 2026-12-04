@@ -50,9 +50,22 @@ app.get(['/conditions', '/conditions.html'], (_req, res) => {
   return res.sendFile(path.join(PUBLIC_DIR, 'conditions.html'));
 });
 
+app.get(['/offline', '/offline.html'], (_req, res) => {
+  return res.sendFile(path.join(PUBLIC_DIR, 'offline.html'));
+});
+
+app.get(['/404', '/404.html'], (_req, res) => {
+  return res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
+});
+
 // Point d'entrée principal
 app.get('/', (_req, res) => {
   return res.sendFile(path.join(PUBLIC_DIR, 'landing.html'));
+});
+
+// Page 404 personnalisée Nzembo pour toute route inconnue
+app.use((_req, res) => {
+  return res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
 });
 
 if (require.main === module) {
